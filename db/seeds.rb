@@ -421,6 +421,169 @@ Review.create!([
     title: "Best. Boat. Stay. EVER.",
     stars: 5,
     description: "Okay so technically I'm supposed to be IN the ocean not ON it but I'll make an exception. This harbor boat was adorable, cozy, and had a hot tub on the deck. HOT TUB. ON A BOAT. I performed my full mermaid show for passing kayakers. Standing ovation."
+  },
+
+  # Additional reviews to give more homes multiple ratings
+  {
+    author: users[2],
+    home: homes[1],
+    title: "Coded my best app in a tree",
+    stars: 3,
+    description: "The wifi was decent but the squirrels kept stealing my snacks. Also, working on a laptop in a hammock sounds romantic until you actually try it. My neck hurts but my soul is refreshed. Mixed feelings."
+  },
+  {
+    author: users[3],
+    home: homes[4],
+    title: "Shire vibes but make it Oregon",
+    stars: 4,
+    description: "I expected hobbits, got hipsters. Still charming! The round door was instagram gold and the wood-fired pizza oven in the backyard was clutch. Deducted a star because no second breakfast provided."
+  },
+  {
+    author: users[4],
+    home: homes[4],
+    title: "Cozy overload in the best way",
+    stars: 5,
+    description: "This cottage is what cottagecore dreams of becoming when it grows up. The fireplace, the reading nook, the VIBES. I wore a flower crown the entire stay and no one judged me. Peak acceptance."
+  },
+  {
+    author: users[0],
+    home: homes[5],
+    title: "Quirky doesn't even begin to cover it",
+    stars: 4,
+    description: "Found a ukulele, a typewriter, and three different varieties of artisanal pickles. The wallpaper had geometric patterns that made me question reality. Loved every weird second of it."
+  },
+  {
+    author: users[1],
+    home: homes[7],
+    title: "Forest therapy is REAL",
+    stars: 5,
+    description: "Bro I'm a beach guy but this forest house converted me. The mushroom hunting, the moss everywhere, the constant drizzle - it was like living in a nature documentary. The outdoor shower was COLD but invigorating."
+  },
+  {
+    author: users[2],
+    home: homes[8],
+    title: "Houseboats are the future of remote work",
+    stars: 4,
+    description: "My startup is now pivoting to floating offices. The rocking motion increased my productivity by 47%. Also spotted a seal during standup. Team morale has never been higher. Minor seasickness but worth it."
+  },
+  {
+    author: users[0],
+    home: homes[9],
+    title: "Ferry tale indeed!",
+    stars: 3,
+    description: "Gorgeous views, but the ferry horn went off every 2 hours and scared me every single time. Also the seagulls here are FEARLESS. One stole my entire sandwich. Still pretty though."
+  },
+  {
+    author: users[3],
+    home: homes[9],
+    title: "Maritime paradise with noisy neighbors",
+    stars: 4,
+    description: "The ferry schedule became my new clock. 6am horn? Time for coffee. Noon horn? Lunch break. The sunsets over Puget Sound were worth the noise pollution. Saw orcas from the deck. ORCAS."
+  },
+  {
+    author: users[4],
+    home: homes[9],
+    title: "Water views for DAYS",
+    stars: 5,
+    description: "As a professional mermaid, I rate this 5 tail flips out of 5. The ferry watching became my favorite pastime. Named all the boats. Made friends with a harbor seal. This is my happy place now."
+  },
+  {
+    author: users[1],
+    home: homes[10],
+    title: "Espresso Alley is not lying",
+    stars: 4,
+    description: "There are SEVEN coffee shops within walking distance. SEVEN. I tried them all in one day and achieved enlightenment. The loft itself was dope - exposed brick, high ceilings, great natural light. Very industrial chic."
+  },
+  {
+    author: users[2],
+    home: homes[10],
+    title: "Peak PNW energy",
+    stars: 5,
+    description: "This loft has more personality than most people I know. The Edison bulbs, the reclaimed wood, the indie coffee table books - it's like Portlandia and Seattle had a baby. My aesthetic is complete."
+  },
+  {
+    author: users[0],
+    home: homes[11],
+    title: "Minimalist bubble magic",
+    stars: 3,
+    description: "The geodesic dome was COOL but also kinda echo-y. Every time I sneezed it sounded like a symphony. The minimalist vibe was calming though. I painted some of my best cloud studies here."
+  },
+  {
+    author: users[3],
+    home: homes[13],
+    title: "Shaka shack? More like SHAKALAKA!",
+    stars: 4,
+    description: "This bungalow had surfboards, ukuleles, and pineapple decor for DAYS. Learned to surf (badly), learned to play ukulele (worse), ate 6 pounds of pineapple (perfectly). No regrets."
+  },
+  {
+    author: users[0],
+    home: homes[13],
+    title: "Aloha state of mind achieved",
+    stars: 5,
+    description: "The outdoor lanai was my new art studio. Painted hibiscus flowers while drinking mai tais. The trade winds kept me cool. Found a gecko friend named Gerald. We're tight now."
+  },
+  {
+    author: users[2],
+    home: homes[13],
+    title: "Island time is the only time",
+    stars: 4,
+    description: "My productivity dropped to zero and I've never been happier. The hammock, the ocean breeze, the complete lack of urgency - this is what disruption SHOULD feel like. Mahalo forever."
+  },
+  {
+    author: users[1],
+    home: homes[14],
+    title: "Tiki vibes on maximum",
+    stars: 3,
+    description: "The canopy bed situation was romantic AF but there were SO MANY ROOSTERS. Like an alarming number of roosters. They started crowing at 4am. FOUR. AM. Beautiful place though, just bring earplugs."
+  },
+  {
+    author: users[3],
+    home: homes[14],
+    title: "Jungle paradise with a side of chaos",
+    stars: 5,
+    description: "The roosters are part of the charm! Embraced it. Woke up early, hiked to waterfalls, ate fresh papaya, lived my best island life. The outdoor shower under the jungle canopy was life-changing."
+  },
+  {
+    author: users[4],
+    home: homes[15],
+    title: "Underground paradise is CORRECT",
+    stars: 4,
+    description: "This partially underground home was like living in a hobbit hole designed by an architect. The skylight, the lava rock walls, the tropical garden - it's earthy luxury. Practiced my mermaid poses in the koi pond."
+  },
+  {
+    author: users[1],
+    home: homes[15],
+    title: "Surf's up and spirits high",
+    stars: 5,
+    description: "Dude this place is 10 minutes from the best surf break on the island. The built-in cooler for beer, the outdoor grill, the hammock zone - it's like someone read my diary and built a house. Legendary stay."
+  },
+  {
+    author: users[3],
+    home: homes[15],
+    title: "Lava rock aesthetics FTW",
+    stars: 3,
+    description: "Cool architecture but the wifi was spotty. Hard to video chat with mission control when you're in a cave house. The volcano views made up for it though. Saw actual lava glowing at night. Space is cool but lava is cooler."
+  },
+  {
+    author: users[0],
+    home: homes[17],
+    title: "Bear Creek indeed - saw 4 bears",
+    stars: 4,
+    description: "The cabin was rustic perfection. Wood stove, bearskin rug (fake, thankfully), mountain views for days. The bears kept visiting the deck. Named them all after impressionist painters. Monet was the friendliest."
+  },
+  {
+    author: users[1],
+    home: homes[17],
+    title: "Alaska is NOT for surfing",
+    stars: 2,
+    description: "Look, the cabin was sick and the glacier views were gnarly, but the water is WAY too cold for surfing. Like dangerously cold. Tried it anyway. Lasted 45 seconds. Would not recommend. Cabin gets 5 stars, lack of surf gets 0."
+  },
+  {
+    author: users[4],
+    home: homes[17],
+    title: "Frozen mermaid vibes",
+    stars: 5,
+    description: "Okay so I CAN'T swim in this water but the hot springs nearby saved my aquatic soul. The cabin was cozy beyond belief. The Northern Lights show from the deck was better than any underwater light show I've seen. Magical."
   }
 ])
 

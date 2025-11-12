@@ -14,4 +14,12 @@ class Home < ApplicationRecord
       loft: 8,
       houseboat: 9
     }
+
+  def average_rating
+    reviews.average(:stars)&.round(2) || 0
+  end
+
+  def review_count
+    reviews.count
+  end
 end

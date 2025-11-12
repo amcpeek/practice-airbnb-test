@@ -6,7 +6,7 @@ class HomesController < ApplicationController
 
   # GET /homes or /homes.json
   def index
-    @homes = Home.all
+    @homes = Home.includes(:reviews).all
 
     # Filter by availability
     if params[:available].present?
