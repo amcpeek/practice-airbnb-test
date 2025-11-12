@@ -41,6 +41,29 @@ puts "Created #{users.length} users!"
 
 puts "Creating quirky homes..."
 
+HOUSE_IMAGES = [
+  "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+  "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800",
+  "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800",
+  "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+  "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+  "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+  "https://images.unsplash.com/photo-1605146769289-440113cc3d00?w=800",
+  "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800",
+  "https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?w=800",
+  "https://images.unsplash.com/photo-1571939228382-b2f2b585ce15?w=800",
+  "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=800",
+  "https://images.unsplash.com/photo-1588880331179-bc9b93a8cb5e?w=800",
+  "https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=800",
+  "https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=800",
+  "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800",
+  "https://images.unsplash.com/photo-1599809275671-b5942cabc7a2?w=800",
+  "https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?w=800",
+  "https://images.unsplash.com/photo-1585128903994-0f6c91eb2d05?w=800"
+]
+
 homes = Home.create!([
   # California homes (4)
   {
@@ -49,7 +72,8 @@ homes = Home.create!([
     num_guests: 8,
     available: true,
     date_posted: 2.months.ago,
-    owner: users[0]
+    owner: users[0],
+    image_url: HOUSE_IMAGES[0]
   },
   {
     address: "456 Treehouse Circle, Big Sur",
@@ -57,7 +81,8 @@ homes = Home.create!([
     num_guests: 4,
     available: true,
     date_posted: 1.month.ago,
-    owner: users[1]
+    owner: users[1],
+    image_url: HOUSE_IMAGES[1]
   },
   {
     address: "789 Lighthouse Point, Half Moon Bay",
@@ -65,7 +90,8 @@ homes = Home.create!([
     num_guests: 6,
     available: false,
     date_posted: 3.weeks.ago,
-    owner: users[2]
+    owner: users[2],
+    image_url: HOUSE_IMAGES[2]
   },
   {
     address: "321 Barrel Boulevard, Napa Valley",
@@ -73,7 +99,8 @@ homes = Home.create!([
     num_guests: 2,
     available: true,
     date_posted: 1.week.ago,
-    owner: users[0]
+    owner: users[0],
+    image_url: HOUSE_IMAGES[3]
   },
 
   # Oregon homes (4)
@@ -83,7 +110,8 @@ homes = Home.create!([
     num_guests: 3,
     available: true,
     date_posted: 2.months.ago,
-    owner: users[1]
+    owner: users[1],
+    image_url: HOUSE_IMAGES[4]
   },
   {
     address: "88 Retro Route, Portland",
@@ -91,7 +119,8 @@ homes = Home.create!([
     num_guests: 5,
     available: true,
     date_posted: 5.weeks.ago,
-    owner: users[3]
+    owner: users[3],
+    image_url: HOUSE_IMAGES[5]
   },
   {
     address: "1001 Clouds Peak, Mount Hood",
@@ -99,7 +128,8 @@ homes = Home.create!([
     num_guests: 2,
     available: false,
     date_posted: 4.days.ago,
-    owner: users[2]
+    owner: users[2],
+    image_url: HOUSE_IMAGES[6]
   },
   {
     address: "777 Fungi Forest Road, Eugene",
@@ -107,7 +137,8 @@ homes = Home.create!([
     num_guests: 6,
     available: true,
     date_posted: 2.weeks.ago,
-    owner: users[4]
+    owner: users[4],
+    image_url: HOUSE_IMAGES[7]
   },
 
   # Washington homes (4)
@@ -117,7 +148,8 @@ homes = Home.create!([
     num_guests: 10,
     available: true,
     date_posted: 1.month.ago,
-    owner: users[3]
+    owner: users[3],
+    image_url: HOUSE_IMAGES[8]
   },
   {
     address: "555 Ferry Tale Lane, Puget Sound",
@@ -125,7 +157,8 @@ homes = Home.create!([
     num_guests: 8,
     available: false,
     date_posted: 3.months.ago,
-    owner: users[1]
+    owner: users[1],
+    image_url: HOUSE_IMAGES[9]
   },
   {
     address: "222 Espresso Alley, Olympia",
@@ -133,7 +166,8 @@ homes = Home.create!([
     num_guests: 4,
     available: true,
     date_posted: 2.days.ago,
-    owner: users[0]
+    owner: users[0],
+    image_url: HOUSE_IMAGES[10]
   },
   {
     address: "888 Bubble Boulevard, Spokane",
@@ -141,7 +175,8 @@ homes = Home.create!([
     num_guests: 2,
     available: true,
     date_posted: 1.week.ago,
-    owner: users[2]
+    owner: users[2],
+    image_url: HOUSE_IMAGES[11]
   },
 
   # Hawaii homes (4)
@@ -151,7 +186,8 @@ homes = Home.create!([
     num_guests: 7,
     available: true,
     date_posted: 6.weeks.ago,
-    owner: users[4]
+    owner: users[4],
+    image_url: HOUSE_IMAGES[12]
   },
   {
     address: "444 Shaka Shack Street, Maui",
@@ -159,7 +195,8 @@ homes = Home.create!([
     num_guests: 3,
     available: true,
     date_posted: 3.days.ago,
-    owner: users[1]
+    owner: users[1],
+    image_url: HOUSE_IMAGES[13]
   },
   {
     address: "369 Tiki Canopy Circle, Kauai",
@@ -167,7 +204,8 @@ homes = Home.create!([
     num_guests: 5,
     available: false,
     date_posted: 2.months.ago,
-    owner: users[3]
+    owner: users[3],
+    image_url: HOUSE_IMAGES[14]
   },
   {
     address: "101 Underground Paradise Path, Hilo",
@@ -175,7 +213,8 @@ homes = Home.create!([
     num_guests: 4,
     available: true,
     date_posted: 1.month.ago,
-    owner: users[0]
+    owner: users[0],
+    image_url: HOUSE_IMAGES[15]
   },
 
   # Alaska homes (4)
@@ -185,7 +224,8 @@ homes = Home.create!([
     num_guests: 6,
     available: true,
     date_posted: 4.months.ago,
-    owner: users[2]
+    owner: users[2],
+    image_url: HOUSE_IMAGES[16]
   },
   {
     address: "777 Bear Creek Cabin, Juneau",
@@ -193,7 +233,8 @@ homes = Home.create!([
     num_guests: 10,
     available: false,
     date_posted: 2.weeks.ago,
-    owner: users[3]
+    owner: users[3],
+    image_url: HOUSE_IMAGES[17]
   },
   {
     address: "333 Harbor Boat Berth, Ketchikan",
@@ -201,7 +242,8 @@ homes = Home.create!([
     num_guests: 4,
     available: true,
     date_posted: 5.days.ago,
-    owner: users[4]
+    owner: users[4],
+    image_url: HOUSE_IMAGES[18]
   },
   {
     address: "999 Northern Lights Lane, Anchorage",
@@ -209,7 +251,8 @@ homes = Home.create!([
     num_guests: 2,
     available: true,
     date_posted: 1.week.ago,
-    owner: users[1]
+    owner: users[1],
+    image_url: HOUSE_IMAGES[19]
   }
 ])
 
