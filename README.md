@@ -2,6 +2,12 @@
 
 A Ruby on Rails application that replicates core Airbnb functionality, allowing users to browse homes, create listings, and write reviews.
 
+**Note:** This is a practice project built with Ruby on Rails and Claude AI to learn full-stack web development concepts.
+
+## Screenshot
+
+![Airbnb Clone Main Page](screenshot.png)
+
 ## Tech Stack
 
 - **Framework:** Ruby on Rails 7
@@ -17,13 +23,14 @@ A Ruby on Rails application that replicates core Airbnb functionality, allowing 
 - **Reviews (CRUD)** - Users can create, read, update, and delete reviews
 - **Ownership Validation** - Users can only edit their own homes
 - **Review Validation** - Users cannot review their own homes or leave multiple reviews on the same home
+- **Filtering & Sorting** - Filter by availability, state, home type, minimum guests; sort by price and date
+- **Average Review Ratings** - Calculated and displayed on main page and individual home pages
+- **Price Per Night** - Added to all home listings
+- **Image Upload & Display** - Users can upload and view images for home listings
+- **Error Handling** - Error messages for missing images and other validation issues
+- **Updated Styling** - Refreshed color scheme and improved UI
+- **Custom Logo** - Added project branding
 - **Seed Data** - Pre-populated database with sample homes, users, and reviews
-
-### Current Limitations
-- **No Password Authentication** - Passwords were skipped for time constraints; login is email-based only
-- **No Image Uploads** - Home images not yet implemented
-- **No Filtering/Sorting** - Main page doesn't have filters or sort options yet
-- **Basic Styling** - Limited use of Tailwind features
 
 ## Prerequisites
 
@@ -103,42 +110,33 @@ For detailed schema information, see [PROJECT_PLAN.MD](PROJECT_PLAN.MD)
 
 If there was more time, the following features would be added:
 
+### Authentication & Security
+- **Password Authentication** - Implement bcrypt for secure password hashing
+- **Session Management** - Enhanced security for user sessions
+
 ### Filtering & Sorting
-- Filter homes by state or region
-- Filter by home type (apartment, house, condo)
-- Filter by number of guests
-- Filter by price range
-- Sort by price (high to low, low to high)
-- Filter by availability
+- **Price Range Filter** - Filter homes by minimum and maximum price
 - Filter by review rating/star count
 
-### Images & Media
-- Image uploads for home listings
-- Multiple images per home
-- Image galleries on detail pages
-
 ### Styling & UI/UX
-- Enhanced Tailwind CSS styling
+- **More Advanced Styling** - Further Tailwind CSS enhancements
 - Integrate more Turbo and Stimulus features
-- Redesign main page to look more like actual Airbnb with square tags
 - Responsive design improvements
 - Loading states and transitions
 
 ### Data & Validation
+- **Null State Handling** - Better empty states for no results, no homes, no reviews
 - More extensive validation on all models
-- Comprehensive error handling
-- Null state handling (empty states, no results)
-- Prevent null values where they shouldn't be allowed
-- Password authentication (bcrypt)
+- **Testing** - Add comprehensive test coverage (model tests, controller tests, integration tests)
 
 ### Advanced Features
 - Tagging system for home amenities
-- Search functionality
-- User profiles
-- Booking system
-- Favorites/wishlist
-- Date range availability
+- Search functionality with autocomplete
+- User profiles with booking history
+- Booking system with date range availability
+- Favorites/wishlist functionality
 - Review statistics and analytics
+- Multiple images per home with image galleries
 
 ## Project Structure
 
