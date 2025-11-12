@@ -4,9 +4,13 @@ A Ruby on Rails application that replicates core Airbnb functionality, allowing 
 
 **Note:** This is a practice project built with Ruby on Rails and Claude AI to learn full-stack web development concepts.
 
-## Screenshot
+## Screenshots
 
-![Airbnb Clone Main Page](screenshot.png)
+### Main Page - Browse and Filter Homes
+![Airbnb Clone Main Page](MainPageScreenshot.png)
+
+### Individual Home Page - View Details and Reviews
+![Single Home Page](SingleHomeScreenshot.png)
 
 ## Tech Stack
 

@@ -101,6 +101,8 @@ class HomesController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_home
       @home = Home.find(params.expect(:id))
+    rescue ActiveRecord::RecordNotFound
+      redirect_to homes_path, alert: "Home not found."
     end
 
     # Check if current user is the owner of the home

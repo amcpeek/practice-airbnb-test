@@ -440,7 +440,7 @@ Review.create!([
   },
   {
     author: users[4],
-    home: homes[4],
+    home: homes[5],
     title: "Cozy overload in the best way",
     stars: 5,
     description: "This cottage is what cottagecore dreams of becoming when it grows up. The fireplace, the reading nook, the VIBES. I wore a flower crown the entire stay and no one judged me. Peak acceptance."
@@ -534,10 +534,10 @@ Review.create!([
     home: homes[14],
     title: "Tiki vibes on maximum",
     stars: 3,
-    description: "The canopy bed situation was romantic AF but there were SO MANY ROOSTERS. Like an alarming number of roosters. They started crowing at 4am. FOUR. AM. Beautiful place though, just bring earplugs."
+    description: "The canopy bed situation was super dreamy but there were SO MANY ROOSTERS. Like an alarming number of roosters. They started crowing at 4am. FOUR. AM. Beautiful place though, just bring earplugs."
   },
   {
-    author: users[3],
+    author: users[0],
     home: homes[14],
     title: "Jungle paradise with a side of chaos",
     stars: 5,
