@@ -1,0 +1,22 @@
+<div id="<%= dom_id home %>" class="w-full sm:w-auto my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Address:</strong>
+    <%= home.address %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">State:</strong>
+    <%= home.state %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Num guests:</strong>
+    <%= home.num_guests %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Available:</strong>
+    <%= home.available? ? "Yes" : "No" %>
+  </div>
+  <div>
+    <strong class="block font-medium mb-1">Owner:</strong>
+    <%= home.owner_id %>
+  </div>
+</div>

@@ -17,6 +17,7 @@ rails tailwindcss:build
 rails generate controller Reviews create destroy
 rails test
 bundle exec rubocop -a  # Auto-correct safe issues
+rails db:reset
 ```
 
 
