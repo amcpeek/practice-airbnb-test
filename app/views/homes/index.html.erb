@@ -10,20 +10,34 @@
     <%= link_to "New home", new_home_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
-  <div id="homes" class="min-w-full divide-y divide-gray-200 space-y-5">
+  <div id="homes" class="mt-8">
     <% if @homes.any? %>
-      <% @homes.each do |home| %>
-        <div class="flex flex-col sm:flex-row justify-between items-center pb-5 sm:pb-0">
-          <%= render home %>
-          <div class="w-full sm:w-auto flex flex-col sm:flex-row space-x-2 space-y-2">
-            <%= link_to "Show", home, class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <% @homes.each do |home| %>
+          <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
+            <%= link_to home, class: "block" do %>
+              <div class="aspect-square w-full bg-gray-200 rounded-t-lg overflow-hidden">
+                <% if home.image_url.present? %>
+                  <%= image_tag home.image_url, alt: home.address, class: "w-full h-full object-cover" %>
+                <% else %>
+                  <div class="w-full h-full flex items-center justify-center text-gray-400">No image</div>
+                <% end %>
+              </div>
+              <div class="p-4">
+                <h3 class="font-semibold text-lg mb-1 truncate"><%= home.address %></h3>
+                <p class="text-gray-600 text-sm mb-2"><%= home.state %></p>
+                <p class="text-gray-500 text-sm"><%= home.num_guests %> guests</p>
+              </div>
+            <% end %>
             <% if current_user && home.owner == current_user %>
-              <%= link_to "Edit", edit_home_path(home), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-              <%= button_to "Destroy", home, method: :delete, class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+              <div class="px-4 pb-4 flex gap-2">
+                <%= link_to "Edit", edit_home_path(home), class: "flex-1 text-center rounded px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-sm font-medium" %>
+                <%= button_to "Delete", home, method: :delete, class: "flex-1 rounded px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-sm font-medium", data: { turbo_confirm: "Delete this home?" } %>
+              </div>
             <% end %>
           </div>
-        </div>
-      <% end %>
+        <% end %>
+      </div>
     <% else %>
       <p class="text-center my-10">No homes found.</p>
     <% end %>

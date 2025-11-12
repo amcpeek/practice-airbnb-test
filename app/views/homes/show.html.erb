@@ -1,6 +1,6 @@
 <% content_for :title, "Showing home" %>
 
-<div class="md:w-2/3 w-full">
+<div class="w-full max-w-4xl mx-auto">
   <% if notice.present? %>
     <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
   <% end %>
@@ -9,17 +9,46 @@
     <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-md inline-block" id="alert"><%= alert %></p>
   <% end %>
 
-  <h1 class="font-bold text-4xl">Showing home</h1>
+  <!-- Home Image -->
+  <div class="w-full aspect-video bg-gray-200 rounded-lg overflow-hidden mb-8">
+    <% if @home.image_url.present? %>
+      <%= image_tag @home.image_url, alt: @home.address, class: "w-full h-full object-cover" %>
+    <% else %>
+      <div class="w-full h-full flex items-center justify-center text-gray-400">No image available</div>
+    <% end %>
+  </div>
 
-  <%= render @home %>
+  <!-- Home Details -->
+  <div class="mb-6">
+    <h1 class="font-bold text-3xl mb-4"><%= @home.address %></h1>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <span class="font-medium text-gray-700">State:</span>
+        <span class="text-gray-900"><%= @home.state %></span>
+      </div>
+      <div>
+        <span class="font-medium text-gray-700">Guests:</span>
+        <span class="text-gray-900"><%= @home.num_guests %></span>
+      </div>
+      <div>
+        <span class="font-medium text-gray-700">Available:</span>
+        <span class="text-gray-900"><%= @home.available? ? "Yes" : "No" %></span>
+      </div>
+      <div>
+        <span class="font-medium text-gray-700">Owner:</span>
+        <span class="text-gray-900"><%= "#{@home.owner.first_name} #{@home.owner.last_name}" %></span>
+      </div>
+    </div>
+  </div>
 
-  <% if current_user && @home.owner == current_user %>
-    <%= link_to "Edit this home", edit_home_path(@home), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <% end %>
-  <%= link_to "Back to homes", homes_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <% if current_user && @home.owner == current_user %>
-    <%= button_to "Destroy this home", @home, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-  <% end %>
+  <!-- Actions -->
+  <div class="flex flex-wrap gap-2 mb-8 pb-8 border-b border-gray-200">
+    <%= link_to "Back to homes", homes_path, class: "rounded-md px-4 py-2 bg-gray-100 hover:bg-gray-200 font-medium" %>
+    <% if current_user && @home.owner == current_user %>
+      <%= link_to "Edit this home", edit_home_path(@home), class: "rounded-md px-4 py-2 bg-gray-100 hover:bg-gray-200 font-medium" %>
+      <%= button_to "Destroy this home", @home, method: :delete, class: "rounded-md px-4 py-2 text-white bg-red-600 hover:bg-red-700 font-medium", data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
+  </div>
 
   <!-- Reviews Section -->
   <div class="mt-8 pt-8 border-t border-gray-200">
