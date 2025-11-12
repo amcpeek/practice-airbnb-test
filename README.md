@@ -7,10 +7,10 @@ A Ruby on Rails application that replicates core Airbnb functionality, allowing 
 ## Screenshots
 
 ### Main Page - Browse and Filter Homes
-![Airbnb Clone Main Page](MainPageScreenshot.png)
+![Airbnb Clone Main Page](AllHomes.png)
 
 ### Individual Home Page - View Details and Reviews
-![Single Home Page](SingleHomeScreenshot.png)
+![Single Home Page](SingleHome.png)
 
 ## Tech Stack
 
