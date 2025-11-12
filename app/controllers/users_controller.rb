@@ -11,6 +11,6 @@ class UsersController < ApplicationController
   def edit
   end
 
-  def updat
+  def update
   end
 end

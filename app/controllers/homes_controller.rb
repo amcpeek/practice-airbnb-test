@@ -1,5 +1,6 @@
 class HomesController < ApplicationController
   before_action :set_home, only: %i[ show edit update destroy ]
+  before_action :authorize_owner, only: %i[ edit update destroy ]
 
   # GET /homes or /homes.json
   def index
@@ -22,6 +23,7 @@ class HomesController < ApplicationController
   # POST /homes or /homes.json
   def create
     @home = Home.new(home_params)
+    @home.owner = current_user
 
     respond_to do |format|
       if @home.save
@@ -63,8 +65,15 @@ class HomesController < ApplicationController
       @home = Home.find(params.expect(:id))
     end
 
+    # Check if current user is the owner of the home
+    def authorize_owner
+      unless current_user && @home.owner == current_user
+        redirect_to @home, alert: "You are not authorized to perform this action."
+      end
+    end
+
     # Only allow a list of trusted parameters through.
     def home_params
-      params.expect(home: [ :address, :state, :num_guests, :available, :owner_id, :date_posted, :date_updated, :price_per_night, :home_type ])
+      params.expect(home: [ :address, :state, :num_guests, :available, :date_posted, :date_updated, :price_per_night, :home_type ])
     end
 end
