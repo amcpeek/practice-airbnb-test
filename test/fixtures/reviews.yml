@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  author: one
+  home: one
+  title: MyString
+  stars: 1
+  description: MyText
+  publish: false
+
+two:
+  author: two
+  home: two
+  title: MyString
+  stars: 1
+  description: MyText
+  publish: false

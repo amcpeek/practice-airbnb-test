@@ -9,6 +9,8 @@ class HomesController < ApplicationController
 
   # GET /homes/1 or /homes/1.json
   def show
+    @reviews = @home.reviews.includes(:author).order(created_at: :desc)
+    @review = Review.new
   end
 
   # GET /homes/new

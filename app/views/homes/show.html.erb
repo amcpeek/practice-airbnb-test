@@ -16,4 +16,29 @@
   <% if current_user && @home.owner == current_user %>
     <%= button_to "Destroy this home", @home, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
   <% end %>
+
+  <!-- Reviews Section -->
+  <div class="mt-8 pt-8 border-t border-gray-200">
+    <h2 class="font-bold text-2xl mb-6">Reviews</h2>
+
+    <% if @reviews.any? %>
+      <div class="mb-8">
+        <%= render @reviews %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 mb-8">No reviews yet. Be the first to review this home!</p>
+    <% end %>
+
+    <!-- Review Form (only for logged-in users) -->
+    <% if logged_in? %>
+      <div class="bg-gray-50 p-6 rounded-lg">
+        <h3 class="font-bold text-xl mb-4">Write a Review</h3>
+        <%= render "reviews/form", home: @home, review: @review %>
+      </div>
+    <% else %>
+      <p class="text-gray-500 mb-4">
+        <%= link_to "Log in", login_path, class: "text-blue-600 hover:text-blue-500" %> to write a review.
+      </p>
+    <% end %>
+  </div>
 </div>
