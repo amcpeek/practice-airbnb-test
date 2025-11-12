@@ -76,6 +76,6 @@ class HomesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def home_params
-      params.expect(home: [ :address, :state, :num_guests, :available, :date_posted, :date_updated, :price_per_night, :home_type ])
+      params.expect(home: [ :address, :state, :num_guests, :available, :date_posted, :date_updated, :price_per_night, :home_type, :image_url ])
     end
 end

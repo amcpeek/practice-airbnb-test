@@ -10,11 +10,24 @@
   <% end %>
 
   <!-- Home Image -->
-  <div class="w-full aspect-video bg-gray-200 rounded-lg overflow-hidden mb-8">
+  <div class="w-full aspect-video bg-gray-200 rounded-lg overflow-hidden mb-8" data-controller="image-fallback">
     <% if @home.image_url.present? %>
-      <%= image_tag @home.image_url, alt: @home.address, class: "w-full h-full object-cover" %>
+      <%= image_tag @home.image_url,
+          alt: @home.address,
+          class: "w-full h-full object-cover",
+          data: {
+            image_fallback_target: "image",
+            action: "error->image-fallback#handleError"
+          } %>
+      <div class="w-full h-full flex items-center justify-center text-gray-400 text-center px-4"
+           style="display: none;"
+           data-image-fallback-target="fallback">
+        Photos coming soon - contact the host for more details
+      </div>
     <% else %>
-      <div class="w-full h-full flex items-center justify-center text-gray-400">No image available</div>
+      <div class="w-full h-full flex items-center justify-center text-gray-400 text-center px-4">
+        Photos coming soon - contact the host for more details
+      </div>
     <% end %>
   </div>
 

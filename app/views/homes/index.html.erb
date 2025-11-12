@@ -16,11 +16,22 @@
         <% @homes.each do |home| %>
           <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
             <%= link_to home, class: "block" do %>
-              <div class="aspect-square w-full bg-gray-200 rounded-t-lg overflow-hidden">
+              <div class="aspect-square w-full bg-gray-200 rounded-t-lg overflow-hidden" data-controller="image-fallback">
                 <% if home.image_url.present? %>
-                  <%= image_tag home.image_url, alt: home.address, class: "w-full h-full object-cover" %>
+                  <%= image_tag home.image_url,
+                      alt: home.address,
+                      class: "w-full h-full object-cover",
+                      data: {
+                        image_fallback_target: "image",
+                        action: "error->image-fallback#handleError"
+                      } %>
+                  <div class="w-full h-full flex items-center justify-center text-gray-400"
+                       style="display: none;"
+                       data-image-fallback-target="fallback">
+                    Photos coming soon
+                  </div>
                 <% else %>
-                  <div class="w-full h-full flex items-center justify-center text-gray-400">No image</div>
+                  <div class="w-full h-full flex items-center justify-center text-gray-400">Photos coming soon</div>
                 <% end %>
               </div>
               <div class="p-4">
