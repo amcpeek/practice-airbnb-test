@@ -14,7 +14,9 @@ class ReviewsController < ApplicationController
         format.html { redirect_to @home, notice: "Review was successfully created." }
         format.json { render :show, status: :created, location: [ @home, @review ] }
       else
-        format.html { redirect_to @home, alert: "Failed to create review: #{@review.errors.full_messages.join(', ')}", status: :unprocessable_entity }
+        # Set up required instance variables for the home show page
+        @reviews = @home.reviews.includes(:author).order(created_at: :desc)
+        format.html { render "homes/show", status: :unprocessable_entity }
         format.json { render json: @review.errors, status: :unprocessable_entity }
       end
     end
@@ -27,7 +29,9 @@ class ReviewsController < ApplicationController
         format.html { redirect_to @home, notice: "Review was successfully updated." }
         format.json { render :show, status: :ok, location: [ @home, @review ] }
       else
-        format.html { redirect_to @home, alert: "Failed to update review: #{@review.errors.full_messages.join(', ')}", status: :unprocessable_entity }
+        # Set up required instance variables for the home show page
+        @reviews = @home.reviews.includes(:author).order(created_at: :desc)
+        format.html { render "homes/show", status: :unprocessable_entity }
         format.json { render json: @review.errors, status: :unprocessable_entity }
       end
     end

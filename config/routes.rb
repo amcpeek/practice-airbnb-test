@@ -4,11 +4,9 @@ Rails.application.routes.draw do
   post "login", to: "sessions#create"
   delete "logout", to: "sessions#destroy"
 
-  get "users/new"
-  get "users/create"
-  get "users/show"
-  get "users/edit"
-  get "users/updat"
+  # User signup
+  get "signup", to: "users#new"
+  post "signup", to: "users#create"
   resources :homes do
     resources :reviews
   end

@@ -34,7 +34,8 @@
             <span class="text-gray-600 mr-4">Welcome, <%= current_user.first_name %>!</span>
             <%= button_to "Logout", logout_path, method: :delete, class: "rounded-md px-3.5 py-2.5 bg-gray-600 hover:bg-gray-500 text-white font-medium cursor-pointer" %>
           <% else %>
-            <%= link_to "Login", login_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium" %>
+            <%= link_to "Login", login_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium mr-2" %>
+            <%= link_to "Sign Up", signup_path, class: "rounded-md px-3.5 py-2.5 bg-green-600 hover:bg-green-500 text-white inline-block font-medium" %>
           <% end %>
         </div>
       </div>
