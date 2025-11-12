@@ -33,7 +33,12 @@
 
   <!-- Home Details -->
   <div class="mb-6">
-    <h1 class="font-bold text-3xl mb-4"><%= @home.address %></h1>
+    <div class="flex items-center gap-3 mb-4">
+      <h1 class="font-bold text-3xl"><%= @home.address %></h1>
+      <% if @home.home_type.present? %>
+        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-sm font-semibold rounded-full"><%= @home.home_type.titleize %></span>
+      <% end %>
+    </div>
     <div class="grid grid-cols-2 gap-4">
       <div>
         <span class="font-medium text-gray-700">State:</span>
@@ -51,6 +56,12 @@
         <span class="font-medium text-gray-700">Owner:</span>
         <span class="text-gray-900"><%= "#{@home.owner.first_name} #{@home.owner.last_name}" %></span>
       </div>
+      <% if @home.price_per_night.present? %>
+        <div>
+          <span class="font-medium text-gray-700">Price:</span>
+          <span class="text-gray-900 font-semibold"><%= number_to_currency(@home.price_per_night) %> <span class="font-normal">/ night</span></span>
+        </div>
+      <% end %>
     </div>
   </div>
 

@@ -10,15 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_12_035742) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_12_043345) do
   create_table "homes", force: :cascade do |t|
     t.string "address"
     t.boolean "available"
     t.datetime "created_at", null: false
     t.datetime "date_posted"
+    t.integer "home_type", default: 0, null: false
     t.string "image_url"
     t.integer "num_guests"
     t.integer "owner_id", null: false
+    t.decimal "price_per_night"
     t.string "state"
     t.datetime "updated_at", null: false
     t.index ["owner_id"], name: "index_homes_on_owner_id"

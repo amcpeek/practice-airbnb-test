@@ -73,7 +73,9 @@ homes = Home.create!([
     available: true,
     date_posted: 2.months.ago,
     owner: users[0],
-    image_url: HOUSE_IMAGES[0]
+    image_url: HOUSE_IMAGES[0],
+    home_type: :villa,
+    price_per_night: 450
   },
   {
     address: "456 Treehouse Circle, Big Sur",
@@ -82,7 +84,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.month.ago,
     owner: users[1],
-    image_url: HOUSE_IMAGES[1]
+    image_url: HOUSE_IMAGES[1],
+    home_type: :cottage,
+    price_per_night: 275
   },
   {
     address: "789 Lighthouse Point, Half Moon Bay",
@@ -91,7 +95,9 @@ homes = Home.create!([
     available: false,
     date_posted: 3.weeks.ago,
     owner: users[2],
-    image_url: HOUSE_IMAGES[2]
+    image_url: HOUSE_IMAGES[2],
+    home_type: :house,
+    price_per_night: 350
   },
   {
     address: "321 Barrel Boulevard, Napa Valley",
@@ -100,7 +106,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.week.ago,
     owner: users[0],
-    image_url: HOUSE_IMAGES[3]
+    image_url: HOUSE_IMAGES[3],
+    home_type: :cottage,
+    price_per_night: 200
   },
 
   # Oregon homes (4)
@@ -111,7 +119,9 @@ homes = Home.create!([
     available: true,
     date_posted: 2.months.ago,
     owner: users[1],
-    image_url: HOUSE_IMAGES[4]
+    image_url: HOUSE_IMAGES[4],
+    home_type: :cottage,
+    price_per_night: 180
   },
   {
     address: "88 Retro Route, Portland",
@@ -120,7 +130,9 @@ homes = Home.create!([
     available: true,
     date_posted: 5.weeks.ago,
     owner: users[3],
-    image_url: HOUSE_IMAGES[5]
+    image_url: HOUSE_IMAGES[5],
+    home_type: :house,
+    price_per_night: 225
   },
   {
     address: "1001 Clouds Peak, Mount Hood",
@@ -129,7 +141,9 @@ homes = Home.create!([
     available: false,
     date_posted: 4.days.ago,
     owner: users[2],
-    image_url: HOUSE_IMAGES[6]
+    image_url: HOUSE_IMAGES[6],
+    home_type: :cabin,
+    price_per_night: 160
   },
   {
     address: "777 Fungi Forest Road, Eugene",
@@ -138,7 +152,9 @@ homes = Home.create!([
     available: true,
     date_posted: 2.weeks.ago,
     owner: users[4],
-    image_url: HOUSE_IMAGES[7]
+    image_url: HOUSE_IMAGES[7],
+    home_type: :house,
+    price_per_night: 240
   },
 
   # Washington homes (4)
@@ -149,7 +165,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.month.ago,
     owner: users[3],
-    image_url: HOUSE_IMAGES[8]
+    image_url: HOUSE_IMAGES[8],
+    home_type: :houseboat,
+    price_per_night: 400
   },
   {
     address: "555 Ferry Tale Lane, Puget Sound",
@@ -158,7 +176,9 @@ homes = Home.create!([
     available: false,
     date_posted: 3.months.ago,
     owner: users[1],
-    image_url: HOUSE_IMAGES[9]
+    image_url: HOUSE_IMAGES[9],
+    home_type: :house,
+    price_per_night: 380
   },
   {
     address: "222 Espresso Alley, Olympia",
@@ -167,7 +187,9 @@ homes = Home.create!([
     available: true,
     date_posted: 2.days.ago,
     owner: users[0],
-    image_url: HOUSE_IMAGES[10]
+    image_url: HOUSE_IMAGES[10],
+    home_type: :loft,
+    price_per_night: 175
   },
   {
     address: "888 Bubble Boulevard, Spokane",
@@ -176,7 +198,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.week.ago,
     owner: users[2],
-    image_url: HOUSE_IMAGES[11]
+    image_url: HOUSE_IMAGES[11],
+    home_type: :apartment,
+    price_per_night: 120
   },
 
   # Hawaii homes (4)
@@ -187,7 +211,9 @@ homes = Home.create!([
     available: true,
     date_posted: 6.weeks.ago,
     owner: users[4],
-    image_url: HOUSE_IMAGES[12]
+    image_url: HOUSE_IMAGES[12],
+    home_type: :villa,
+    price_per_night: 420
   },
   {
     address: "444 Shaka Shack Street, Maui",
@@ -196,7 +222,9 @@ homes = Home.create!([
     available: true,
     date_posted: 3.days.ago,
     owner: users[1],
-    image_url: HOUSE_IMAGES[13]
+    image_url: HOUSE_IMAGES[13],
+    home_type: :bungalow,
+    price_per_night: 280
   },
   {
     address: "369 Tiki Canopy Circle, Kauai",
@@ -205,7 +233,9 @@ homes = Home.create!([
     available: false,
     date_posted: 2.months.ago,
     owner: users[3],
-    image_url: HOUSE_IMAGES[14]
+    image_url: HOUSE_IMAGES[14],
+    home_type: :bungalow,
+    price_per_night: 320
   },
   {
     address: "101 Underground Paradise Path, Hilo",
@@ -214,7 +244,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.month.ago,
     owner: users[0],
-    image_url: HOUSE_IMAGES[15]
+    image_url: HOUSE_IMAGES[15],
+    home_type: :house,
+    price_per_night: 250
   },
 
   # Alaska homes (4)
@@ -225,7 +257,9 @@ homes = Home.create!([
     available: true,
     date_posted: 4.months.ago,
     owner: users[2],
-    image_url: HOUSE_IMAGES[16]
+    image_url: HOUSE_IMAGES[16],
+    home_type: :villa,
+    price_per_night: 380
   },
   {
     address: "777 Bear Creek Cabin, Juneau",
@@ -234,7 +268,9 @@ homes = Home.create!([
     available: false,
     date_posted: 2.weeks.ago,
     owner: users[3],
-    image_url: HOUSE_IMAGES[17]
+    image_url: HOUSE_IMAGES[17],
+    home_type: :cabin,
+    price_per_night: 340
   },
   {
     address: "333 Harbor Boat Berth, Ketchikan",
@@ -243,7 +279,9 @@ homes = Home.create!([
     available: true,
     date_posted: 5.days.ago,
     owner: users[4],
-    image_url: HOUSE_IMAGES[18]
+    image_url: HOUSE_IMAGES[18],
+    home_type: :houseboat,
+    price_per_night: 290
   },
   {
     address: "999 Northern Lights Lane, Anchorage",
@@ -252,7 +290,9 @@ homes = Home.create!([
     available: true,
     date_posted: 1.week.ago,
     owner: users[1],
-    image_url: HOUSE_IMAGES[19]
+    image_url: HOUSE_IMAGES[19],
+    home_type: :apartment,
+    price_per_night: 140
   }
 ])
 

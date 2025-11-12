@@ -16,7 +16,10 @@
         <% @homes.each do |home| %>
           <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
             <%= link_to home, class: "block" do %>
-              <div class="aspect-square w-full bg-gray-200 rounded-t-lg overflow-hidden" data-controller="image-fallback">
+              <div class="aspect-square w-full bg-gray-200 rounded-t-lg overflow-hidden relative" data-controller="image-fallback">
+                <% if home.home_type.present? %>
+                  <span class="absolute top-3 right-3 px-2.5 py-1 bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold rounded-full shadow-md"><%= home.home_type.titleize %></span>
+                <% end %>
                 <% if home.image_url.present? %>
                   <%= image_tag home.image_url,
                       alt: home.address,
@@ -38,6 +41,9 @@
                 <h3 class="font-semibold text-lg mb-1 truncate"><%= home.address %></h3>
                 <p class="text-gray-600 text-sm mb-2"><%= home.state %></p>
                 <p class="text-gray-500 text-sm"><%= home.num_guests %> guests</p>
+                <% if home.price_per_night.present? %>
+                  <p class="text-gray-900 font-semibold mt-2"><%= number_to_currency(home.price_per_night) %> <span class="font-normal text-gray-600">/ night</span></p>
+                <% end %>
               </div>
             <% end %>
             <% if current_user && home.owner == current_user %>
