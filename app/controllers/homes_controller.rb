@@ -1,10 +1,46 @@
 class HomesController < ApplicationController
+  include StatesHelper
+
   before_action :set_home, only: %i[ show edit update destroy ]
   before_action :authorize_owner, only: %i[ edit update destroy ]
 
   # GET /homes or /homes.json
   def index
     @homes = Home.all
+
+    # Filter by availability
+    if params[:available].present?
+      @homes = @homes.where(available: params[:available] == "true")
+    end
+
+    # Filter by state
+    if params[:state].present?
+      @homes = @homes.where(state: params[:state])
+    end
+
+    # Filter by home type
+    if params[:home_type].present?
+      @homes = @homes.where(home_type: params[:home_type])
+    end
+
+    # Filter by max capacity (show homes that can accommodate this many guests)
+    if params[:max_capacity].present? && params[:max_capacity].to_i > 0
+      @homes = @homes.where("num_guests >= ?", params[:max_capacity].to_i)
+    end
+
+    # Sorting
+    case params[:sort_by]
+    when "newest"
+      @homes = @homes.order(date_posted: :desc)
+    when "oldest"
+      @homes = @homes.order(date_posted: :asc)
+    when "price_low"
+      @homes = @homes.order(price_per_night: :asc)
+    when "price_high"
+      @homes = @homes.order(price_per_night: :desc)
+    else
+      @homes = @homes.order(date_posted: :desc) # Default sort
+    end
   end
 
   # GET /homes/1 or /homes/1.json

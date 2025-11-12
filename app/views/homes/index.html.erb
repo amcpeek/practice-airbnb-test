@@ -10,8 +10,73 @@
     <%= link_to "New home", new_home_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
+  <!-- Filters Section -->
+  <div class="mt-8 bg-white rounded-lg shadow p-6">
+    <%= form_with url: homes_path, method: :get, class: "space-y-4" do %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Available Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Availability</label>
+          <%= select_tag :available,
+              options_for_select([
+                ["All", ""],
+                ["Available Only", "true"],
+                ["Unavailable Only", "false"]
+              ], params[:available]),
+              class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        </div>
+
+        <!-- State Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">State</label>
+          <%= select_tag :state,
+              options_for_select([["All States", ""]] + state_options, params[:state]),
+              class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        </div>
+
+        <!-- Home Type Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Home Type</label>
+          <%= select_tag :home_type,
+              options_for_select([["All Types", ""]] + Home.home_types.keys.map { |k| [k.titleize, k] }, params[:home_type]),
+              class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        </div>
+
+        <!-- Max Capacity Filter -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Minimum Guests</label>
+          <%= number_field_tag :max_capacity,
+              params[:max_capacity],
+              placeholder: "Any",
+              min: 1,
+              class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        </div>
+
+        <!-- Sort By -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
+          <%= select_tag :sort_by,
+              options_for_select([
+                ["Newest First", "newest"],
+                ["Oldest First", "oldest"],
+                ["Price: Low to High", "price_low"],
+                ["Price: High to Low", "price_high"]
+              ], params[:sort_by] || "newest"),
+              class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-end gap-2">
+          <%= submit_tag "Apply Filters", class: "flex-1 rounded-md px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+          <%= link_to "Reset", homes_path, class: "flex-1 text-center rounded-md px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
   <div id="homes" class="mt-8">
     <% if @homes.any? %>
+      <p class="text-gray-600 mb-4"><%= pluralize(@homes.count, 'home') %> found</p>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <% @homes.each do |home| %>
           <div class="bg-white rounded-lg shadow hover:shadow-lg transition-shadow">
